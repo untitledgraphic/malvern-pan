@@ -1,0 +1,17 @@
+@media screen {
+
+    .secondaryHeader {
+        background: var(--background_accent);
+        color: var(--textColour_neg);
+        height: 37px;
+
+        @media (width >= 768px) {
+            height: 47px;
+        }
+
+        >div {
+            display: flex;
+            align-items: center;
+        }
+    }
+}

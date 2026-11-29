@@ -1,0 +1,7 @@
+.lowlight{
+    color: var(--petrol);
+
+    &:hover {
+        color: var(--petrol);
+    }
+}

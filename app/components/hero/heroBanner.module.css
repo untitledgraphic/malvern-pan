@@ -1,0 +1,37 @@
+@media screen {
+
+    .hero {
+        max-width: 1535px;
+        border-radius: 15px;
+        margin: 0 14px;
+        color: var(--textColour_neg);
+        overflow: hidden;
+
+        background-image: url(/logos/bg-logo.svg);
+        background-position: center;
+        background-repeat: no-repeat;
+        
+        @media (width >=768px) {
+            background-position: center right;
+            background-size: auto 180%;
+        }
+
+        @media (width >= 1563px) {
+            margin: auto;
+        }
+    }
+
+    .heroImage {
+        background: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .87) 100%) no-repeat;
+        padding: 40px 10px;
+
+        @media (width >=768px) {
+            padding: 75px 38px;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, .9) 100%) no-repeat;
+        }
+
+        @media (width >= 1025px) {
+            padding: 75px 120px;
+        }
+    }
+}

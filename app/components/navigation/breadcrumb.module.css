@@ -1,0 +1,29 @@
+@media screen {
+    .breadcrumbList {
+        display: flex;
+        color: var(--blue);
+    }
+
+    .breadcrumbItem + .breadcrumbItem {
+        &:before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border: 1px solid var(--textColour_neg);
+            border-top: none;
+            border-left: none;
+            transform: rotate(-45deg);
+        }
+
+        .breadcrumbLink {
+            margin-left: 10px;
+        }
+
+        .breadcrumbCurrent {
+            color: var(--textColour_neg);
+            margin-left: 10px;
+        }
+    }
+    
+}

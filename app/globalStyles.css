@@ -1,0 +1,77 @@
+html {
+    height: 100%;
+}
+
+html,
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+
+    background-color: var(--background);
+    color: var(--textColour);
+    font-family: var(--font-inter);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+}
+
+a,
+a:hover,
+a:visited {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    padding: 0 18px;
+    margin: auto;
+    max-width: 1260px;
+    height: 100%;
+}
+
+.listless {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.styledSelect {
+    width: 100%;
+    overflow: hidden;
+    /* background: url(/SiteElements/Images/downarrowselect.png) no-repeat right #ddd; */
+
+    select {
+        color: inherit;
+        background: transparent;
+        width: 100%;
+        border: 0;
+        border-radius: 0;
+        text-overflow: '';
+        vertical-align: bottom;
+        appearance: none;
+        /* for Firefox */
+        -moz-appearance: none;
+        /* for Safari, Chrome, Opera */
+        -webkit-appearance: none;
+    }
+}
+
+.cleanBtn {
+    appearance: none;
+    /* for Firefox */
+    -moz-appearance: none;
+    /* for Safari, Chrome, Opera */
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+}
+
+.sr-only {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}

@@ -1,0 +1,30 @@
+@media screen {
+    
+    .language {
+        position: relative;
+        height: 100%;
+        padding-right: 40px;
+        display: flex;
+        align-items: center;
+
+        /* :after {
+            content: "";
+            display: block;
+            width: 20px;
+            height: 20px;
+            border: solid 2px var(--textColour_neg);
+            border-right: none;
+            border-top: none;
+            position: absolute;
+        } */
+
+        > div {
+            display: flex;
+            height: 100%;
+        }
+
+        select {
+            padding: 0;
+        }
+    }
+}

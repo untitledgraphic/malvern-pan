@@ -1,69 +1,55 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { Suspense } from "react";
+import Header from "./components/header/header";
+import HeroBanner from "./components/hero/heroBanner";
+import PageSettings from "./components/pageSettings";
+import ProductList from "./components/products/productList";
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+type SearchParams = Promise<{
+	category?: string | string[];
+	technology?: string | string[];
+	display?: string | string[];
+	sort?: string | string[];
+}>;
+
+function getFilterValues(value: string | string[] | undefined) {
+	if (Array.isArray(value)) return value;
+	return value ? [value] : [];
+}
+
+async function FilteredProductPage({ searchParams }: { searchParams: SearchParams }) {
+	const params = await searchParams;
+	const displayValue = getFilterValues(params.display)[0];
+	const display =
+		displayValue === "categories" ||
+		displayValue === "technologies" ||
+		displayValue === "measurementTypes"
+			? displayValue
+			: "products";
+	const sortValue = getFilterValues(params.sort)[0];
+	const sort = sortValue === "alphabetical" ? "alphabetical" : "popularity";
+	const filters = {
+		category: getFilterValues(params.category),
+		technology: getFilterValues(params.technology),
+	};
+
+	return (
+		<>
+			<PageSettings display={display} sort={sort} filters={filters} />
+			<ProductList display={display} sort={sort} filters={filters} />
+		</>
+	);
+}
+
+export default function PLP({ searchParams }: { searchParams: SearchParams }) {
+	return (
+		<>
+			<Header />
+			<HeroBanner />
+			<main className="container">
+				<Suspense fallback={<p>Loading filters...</p>}>
+					<FilteredProductPage searchParams={searchParams} />
+				</Suspense>
+			</main>
+		</>
+	);
 }

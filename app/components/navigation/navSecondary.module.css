@@ -1,0 +1,37 @@
+@media screen {
+
+    .secondaryNav {
+        display: none;
+
+        @media (width >= 768px) {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+    }
+
+    .navItem {
+        height: 100%;
+
+        a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding: 0 15px;
+        }
+    }
+
+    .accountNav {
+        margin-left: auto;
+    }
+
+    .accountNav_list {
+        display: flex;
+        gap: 30px;
+        /* grid-template-columns: 1fr 1fr; */
+    }
+
+    .lowlight {
+        color: var(--blue);
+    }
+}

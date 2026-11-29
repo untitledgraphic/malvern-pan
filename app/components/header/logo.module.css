@@ -1,0 +1,12 @@
+@media screen {
+
+    .logo {
+        height: 100%;
+        display: block;
+
+        img {
+            height: 100%;
+            width: auto;
+        }
+    }
+}

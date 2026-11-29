@@ -1,0 +1,28 @@
+@media screen {
+
+    .primaryNav {
+        display: none;
+
+        @media (width >=1025px) {
+            display: block;
+        }
+    }
+
+    .primaryNavList {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+
+    .navItem {
+        height: 100%;
+
+        a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding: 0 18px;
+            font-weight: 700;
+        }
+    }
+}

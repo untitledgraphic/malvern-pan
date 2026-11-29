@@ -42,6 +42,24 @@ a {
   text-decoration: none;
 }
 
+.styledSelect {
+  width: 100%;
+    overflow: hidden;
+    /* background: url(/SiteElements/Images/downarrowselect.png) no-repeat right #ddd; */
+
+    select {
+      background: transparent;
+        width: 110%;
+        /*the width must always be wider than the wrapping div - if using px the 30px or above*/
+        border: 0;
+        border-radius: 0;
+        text-indent: 0.01px;
+        text-overflow: '';
+        /*Crazy CSS magic to force Firefox to align centrally*/
+        vertical-align: bottom !important;
+    }
+}
+
 @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;

@@ -1,0 +1,43 @@
+/* Colours */
+:root {
+    --petrol: #005461;
+    --petrol_step1: #3D7B87;
+    --petrol_step2: #BFD3D6;
+    --petrol_step3: #EBF1F2;
+    --petrol_step-1: #003039;
+
+    --charcoal: #333;
+    --charcoal_step1: #959595;
+    --charcoal_step2: #CECECE;
+    --charcoal_step3: #EFEFEF;
+    --charcoal_step-1: #1c1c1c;
+
+    --blue: #00A2C2;
+    --blue_step1: #47BCD3;
+    --blue_step2: #C2E9F0;
+    --blue_step3: #EBF8FA;
+    --blue_step-1: var(--petrol);
+
+    --green: #13AA13;
+    --green_step1: #55C255;
+    --green_step2: #C6EBC6;
+    --green_step3: #ECF8EC;
+    --green_step-1: #0E7A0E;
+
+    --white: #fff;
+
+    --primaryColour: var(--charcoal);
+    --secondaryColour: var(--white);
+    --tertiaryColour: var(--petrol);
+
+
+    --background: var(--white);
+    --background_neg: var(--charcoal);
+    --background_accent: var(--petrol_step-1);
+
+    --textColour: var(--primaryColour);
+    --textColour_neg: var(--secondaryColour);
+
+    --tintColour: var(--petrol_step3);
+
+}

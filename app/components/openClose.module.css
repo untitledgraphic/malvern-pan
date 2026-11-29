@@ -1,0 +1,29 @@
+.arrow {
+    display: block;
+    width: 6px;
+    height: 6px;
+    transform: rotate(-45deg);
+    position: relative;
+    top: -.15em;
+    transition: transform 180ms ease, top 180ms ease;
+    /* position: absolute; */
+}
+
+.arrow.true,
+:global(details[open]) .arrow,
+:global(button[aria-expanded="true"]) .arrow {
+    transform: rotate(135deg);
+    top: .15em;
+}
+
+.dark {
+    border: solid 2px var(--textColour);
+    border-right: none;
+    border-top: none;
+}
+
+.light {
+    border: solid 2px var(--textColour_neg);
+    border-right: none;
+    border-top: none;
+}

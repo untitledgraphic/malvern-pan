@@ -1,0 +1,13 @@
+@media screen {
+    .pageTitle {
+        margin: 0;
+        margin-top: 45px;
+        font-weight: 600;
+        font-size: 30px;
+        line-height: 1em;
+
+        @media (width >= 1025px) {
+            font-size: 45px;
+        }
+    }
+}

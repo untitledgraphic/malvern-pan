@@ -1,0 +1,55 @@
+.dropdown {
+    position: relative;
+
+    @media (width >=1025px) {
+        flex-grow: 1;
+    }
+}
+
+.summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 37px;
+    padding: 0 12px;
+    border: 1px solid var(--charcoal_step1);
+    border-radius: 8px;
+    background: var(--background);
+    cursor: pointer;
+    list-style: none;
+}
+
+.summary::-webkit-details-marker {
+    display: none;
+}
+
+.options {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    left: 0;
+    width: max(100%, 260px);
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid var(--blue_step3);
+    border-radius: 6px;
+    background: var(--background);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: var(--charcoal_step3);
+}
+
+.option input {
+    margin-top: 3px;
+}
